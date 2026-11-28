@@ -1,0 +1,102 @@
+{
+  "brand": "Mindit Sanvad",
+  "tagline": "Explore your Business with Us!",
+  "whatsappNumber": "918625081924",
+  "email": "minditsanvad@gmail.com",
+  "heroTitle": "Explore Your Business with Us!",
+  "heroText": "We connect your business with the digital world through social media, branding, marketing and creative design services.",
+  "heroImage": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=85",
+  "services": [
+    {
+      "title": "Social Media Management",
+      "text": "Account setup, social media strategy, content calendars, content creation, posting, listening, page optimisation, audience growth, KPI reporting and reputation management.",
+      "page": "social-media.html",
+      "image": "https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "title": "Reels & Video Production",
+      "text": "Video, GIF, slideshow and short-form creative content for digital platforms.",
+      "page": "reels-video.html",
+      "image": "https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "title": "Digital Advertising",
+      "text": "Digital campaign planning and promotion to connect brands with relevant audiences.",
+      "page": "advertising.html",
+      "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "title": "Content Marketing",
+      "text": "Content planning, copywriting and brand communication across digital channels.",
+      "page": "content.html",
+      "image": "https://images.unsplash.com/photo-1542744095-291d1f67b221?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "title": "Branding & Identity",
+      "text": "Build brand identity, rebrand established businesses, define positioning and messaging, develop brand strategy and design logos.",
+      "page": "branding.html",
+      "image": "https://images.unsplash.com/photo-1634942536790-2536e7c7b5d2?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "title": "Marketing Services",
+      "text": "Radio and television advertising, email marketing, content marketing and website design.",
+      "page": "marketing.html",
+      "image": "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "title": "Creative & Print Design",
+      "text": "Magazine design, book covers, creative ideas and stationery design.",
+      "page": "design.html",
+      "image": "https://images.unsplash.com/photo-1455390582262-044c2adf0f?auto=format&fit=crop&w=900&q=80"
+    }
+  ],
+  "industries": [
+    {
+      "title": "Doctors & Clinics",
+      "image": "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "title": "UAE Businesses",
+      "image": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "title": "Restaurants & F&B",
+      "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "title": "Corporate & SMEs",
+      "image": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80"
+    }
+  ],
+  "portfolio": [
+    {
+      "title": "Healthcare Social Campaign",
+      "category": "Healthcare",
+      "image": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=80",
+      "description": "Sample portfolio placeholder \u2014 replace with approved Mindit client work."
+    },
+    {
+      "title": "UAE Business Brand Content",
+      "category": "Branding",
+      "image": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1000&q=80",
+      "description": "Sample portfolio placeholder \u2014 replace with approved Mindit client work."
+    },
+    {
+      "title": "Restaurant Reels & Content",
+      "category": "Food & Beverage",
+      "image": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80",
+      "description": "Sample portfolio placeholder \u2014 replace with approved Mindit client work."
+    },
+    {
+      "title": "Fitness Video Production",
+      "category": "Video",
+      "image": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=80",
+      "description": "Sample portfolio placeholder \u2014 replace with approved Mindit client work."
+    }
+  ],
+  "phonePrimary": "+91 8625081924",
+  "phoneSecondary": "+91 9881129239",
+  "website": "minditsanvad.com",
+  "aboutText": "Mindit Sanvad helps businesses explore opportunities in the digital world through social media, branding, marketing and creative design.",
+  "serviceNote": "Facebook apps development and social platform integrations are mentioned in the original brochure; confirm current availability before promoting these as active services."
+}
