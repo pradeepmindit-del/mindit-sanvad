@@ -7,14 +7,19 @@ from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from .config import settings
 
-is_sqlite = settings.database_url.startswith("sqlite")
+db_url = settings.database_url
+# SQLAlchemy 2.x requires postgresql:// rather than legacy postgres://
+if db_url.startswith("postgres://"):
+    db_url = "postgresql://" + db_url[len("postgres://") :]
+
+is_sqlite = db_url.startswith("sqlite")
 
 connect_args = {"check_same_thread": False} if is_sqlite else {}
 engine_kwargs = {"connect_args": connect_args}
 if not is_sqlite:
     engine_kwargs["pool_pre_ping"] = True
 
-engine = create_engine(settings.database_url, **engine_kwargs)
+engine = create_engine(db_url, **engine_kwargs)
 
 
 if is_sqlite:

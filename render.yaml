@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: mindit-sanvad
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: WHATSAPP_NUMBER
+        value: "918625081924"
+      - key: CORS_ORIGINS
+        value: https://minditsanvad.com,https://www.minditsanvad.com
+      - key: UPLOAD_DIR
+        value: /app/backend/uploads
+      - key: MAX_UPLOAD_MB
+        value: "8"
