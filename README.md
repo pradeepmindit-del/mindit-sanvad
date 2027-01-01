@@ -1,49 +1,87 @@
-# Mindit full website + image/content admin
+# Mindit Sanvad — Full-Stack Website (FastAPI + SQLAlchemy + React/Vite)
 
-A ready-to-run Node.js website for Mindit Sanvad — “Explore your Business with Us!”, aimed at India and UAE.
+Modern full-stack agency website for **Mindit Sanvad** (*"Explore your Business with Us!"*), serving India & UAE.
 
-## Features
-- Responsive homepage with photography, service cards, industry images, portfolio gallery and contact form.
-- Dedicated landing pages: social media, reels/video, advertising, clinic marketing and content creation.
-- About and portfolio pages.
-- WhatsApp click-to-chat with prefilled enquiry messages.
-- Admin dashboard at `/admin` to edit hero copy, WhatsApp number, email, service images, industry images and portfolio items.
-- Upload JPG, PNG, WEBP or GIF images (max 8 MB). Uploaded images are stored in `/uploads` and settings in `/data/site.json`.
+## Tech Stack
+- **Backend:** FastAPI + SQLAlchemy 2.0 + Pydantic v2 (`backend/`)
+- **Database:** SQLite by default (`backend/mindit.db`), PostgreSQL-ready via `DATABASE_URL`
+- **Frontend:** React 18 + Vite + React Router (`frontend/`, powered by Node.js)
+- **Auth & Media:** Salted `scrypt` password hashing, DB-backed revocable HttpOnly session cookies, login rate limiting, magic-byte image upload validation
 
-## Run locally
-1. Install Node.js 18 or newer.
-2. Open a terminal in this folder and run `npm install`.
-3. Set environment variables (see `.env.example`). At minimum set a strong `ADMIN_PASSWORD` and `SESSION_SECRET`.
-4. Run `npm start`.
-5. Visit `http://localhost:3000` and admin at `http://localhost:3000/admin`.
+## Project Structure
+```text
+mindit-sanvad-main/
+├── backend/
+│   ├── app/
+│   │   ├── config.py        # pydantic-settings (.env support)
+│   │   ├── database.py      # SQLAlchemy 2.0 engine & session
+│   │   ├── models.py        # SiteSetting, Service, Industry, PortfolioItem, LeadEnquiry, AdminUser, AdminSession, UploadedFile
+│   │   ├── schemas.py       # Pydantic v2 validation schemas
+│   │   ├── security.py      # scrypt hashing, DB sessions, rate limiter, magic-byte image check
+│   │   ├── seed.py          # Idempotent DB seeder (imports data/site.json)
+│   │   └── main.py          # FastAPI routes, security headers, /uploads, optional SPA serving
+│   ├── tests/test_api.py    # End-to-end API tests
+│   └── requirements.txt
+├── frontend/
+│   ├── src/
+│   │   ├── api.js
+│   │   ├── context/SiteContext.jsx
+│   │   ├── components/      # Layout (dropdown nav + unified footer + WA float), EnquiryForm
+│   │   └── pages/           # Home, ServiceDetail, About, Portfolio, Contact, Privacy, Admin
+│   ├── package.json
+│   └── vite.config.js       # Proxies /api & /uploads to FastAPI (:8000)
+├── data/site.json           # Initial seed data source
+├── .env.example
+└── start.ps1                # Starts both FastAPI and Vite dev servers
+```
 
-For quick local testing only, the server has a default admin password `change-this-password`. **Change it before exposing the website to the internet.**
+## Quick Start (Local Development)
 
-## Configure WhatsApp
-In Admin, enter the WhatsApp number with country code and digits only. Examples: India `91` + mobile number; UAE `971` + mobile number. Do not add plus signs, spaces or hyphens. Save changes. The site uses `https://wa.me/` click-to-chat; it does not send messages automatically.
+### 1. Backend (FastAPI + SQLAlchemy)
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+```
+API docs are available at `http://localhost:8000/docs`.
 
-## Change images
-1. Open `/admin` and log in.
-2. In Hero, Services, Industries or Portfolio, upload a new image or paste an image URL.
-3. Click **Save all website changes**.
-4. Refresh the public website.
+### 2. Frontend (Node.js + React + Vite)
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+Open `http://localhost:5173` for the website and `http://localhost:5173/admin` for the CMS & Lead Manager.
 
-Use your own licensed images and client-approved work. Current stock images are sample visuals only. The stats shown on the homepage are marked as placeholders and must be replaced with verified agency figures before launch.
+Or run both together with:
+```powershell
+.\start.ps1
+```
 
-## Deployment notes
-- Deploy on a Node.js host (VPS, Render, Railway, etc.) with persistent disk storage for `/uploads` and `/data`.
-- Set `NODE_ENV=production`, `ADMIN_PASSWORD`, `SESSION_SECRET` and `PORT` in hosting environment.
-- Put HTTPS in front of the app. For production, use a persistent session store (for example Redis) rather than Express's in-memory session store.
-- Back up `/data/site.json` and `/uploads`.
-- Connect a proper CRM endpoint if form submissions must be saved. Current contact forms open WhatsApp and are not stored server-side.
-- Add consent-compliant analytics and privacy/terms pages before advertising campaigns.
+## Default Admin Login (Local Dev)
+- **Username:** `admin`
+- **Password:** `ChangeMe!2026` (or the `ADMIN_PASSWORD` set in `.env`)
 
-## Business details from the supplied brochure
-- Brand: Mindit Sanvad
-- Tagline: Explore your Business with Us!
-- Email: minditsanvad@gmail.com
-- Website: minditsanvad.com
-- WhatsApp: +91 8625081924
-- Additional phone: +91 9881129239
+Change the password immediately via `.env` or inside **Admin → Security**.
 
-The updated catalogue includes social media management, branding and identity, marketing services, creative/print design, content marketing, video and digital advertising. The original brochure also mentions Facebook apps development; confirm current availability before advertising it.
+## Key Features & Fixes Over v1
+- **Full Database Persistence:** All site settings, services, industries, portfolio projects, client enquiries, uploaded media metadata and admin sessions live in SQLAlchemy.
+- **Lead Storage + WhatsApp:** Every enquiry is saved to the DB with status tracking (`new` / `contacted` / `qualified` / `closed`) and internal notes, plus returns a prefilled WhatsApp link.
+- **Complete Admin CRUD:** Add, edit, reorder, toggle visibility and delete Services, Industries, Portfolio items, Enquiries and Uploaded Images.
+- **Fixed Bugs & Gaps:** Resolved duplicate `#industries` ID bug, missing `uploads/` ENOENT crash, `.env` loading, hardcoded contact/footer values, missing service pages in contact dropdown, inconsistent subpage templates, missing mobile menus, missing Privacy page, and weak default auth/upload checks.
+- **Unified Service Pages:** Dynamic `/services/:slug` renders all 8 services (including *Doctors & Clinic Marketing*) with a consistent hero, deliverables list, 4-step process section, CTA banner, and WhatsApp integration.
+- **Legacy URL Redirects:** Old `.html` links (`/about.html`, `/social-media.html`, etc.) redirect automatically to the new React routes.
+
+## Switching to PostgreSQL in Production
+1. Uncomment `psycopg2-binary` in `backend/requirements.txt` and install it.
+2. Set `DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DBNAME`.
+3. Set `ENVIRONMENT=production`, `COOKIE_SECURE=true`, strong `ADMIN_PASSWORD` and `SECRET_KEY`.
+4. Build the frontend (`cd frontend && npm run build`). FastAPI automatically serves `frontend/dist` and `/uploads` from a single server!
+
+## Run Tests
+```powershell
+cd backend
+.\.venv\Scripts\python.exe -m pytest -v
+```
