@@ -8,9 +8,13 @@ from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 from .config import settings
 
 db_url = settings.database_url
-# SQLAlchemy 2.x requires postgresql:// rather than legacy postgres://
+# SQLAlchemy 2.1+ uses psycopg (v3) by default for postgresql:// URLs
 if db_url.startswith("postgres://"):
-    db_url = "postgresql://" + db_url[len("postgres://") :]
+    db_url = "postgresql+psycopg://" + db_url[len("postgres://") :]
+elif db_url.startswith("postgresql://"):
+    db_url = "postgresql+psycopg://" + db_url[len("postgresql://") :]
+elif db_url.startswith("postgresql+psycopg2://"):
+    db_url = "postgresql+psycopg://" + db_url[len("postgresql+psycopg2://") :]
 
 is_sqlite = db_url.startswith("sqlite")
 
